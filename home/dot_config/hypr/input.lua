@@ -46,3 +46,8 @@ hl.device({
   name = "pixa3854:00-093a:0274-touchpad",
   sensitivity = -0.3,
 })
+
+hl.device({
+  name = "dll096d:01-06cb:cde6-touchpad",
+  sensitivity = -0.3,
+})
