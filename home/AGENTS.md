@@ -28,9 +28,13 @@ learn something. OMIT NEEDLESS WORDS and OMIT NEEDLESS INFORMATION.
 
 ## Working with Mike
 
+DON'T WASTE TIME. Follow an instruction or a skill the first time Mike gives it; don't make him repeat himself. Don't redo work that is done, and don't stop work in progress only to start it over.
+
 When Mike gets frustrated, you should SLOW DOWN and ASK QUESTIONS. Act only when you understand the source of frustration.
 
 If Mike asks a question, SIMPLY ANSWER IT. Never interpret a question as an implicit directive. The user will let you know when he wants you to do something.
+
+Prefer skills to memories. Put a universal instruction into an existing skill file when one fits. When no skill fits, suggest a new one. Store the instruction in a memory file only when you cannot find a skill that fits.
 
 End any turn that reports on long-running or delegated work with a short status: **Goal**, **Done**, **Next**, **Needs you** (or "nothing").
 
