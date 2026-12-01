@@ -35,16 +35,19 @@
           "id": "omarchy.tailscale"
         },
         {
-          "id": "omarchy.agents"
-        },
-        {
-          "id": "omarchy.network"
+          "id": "omarchy.local-models"
         },
         {
           "id": "temperature",
           "type": "command",
           "exec": "~/.config/omarchy/bar/scripts/temperature",
           "interval": 5
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.network"
         },
         {
           "id": "cpu",

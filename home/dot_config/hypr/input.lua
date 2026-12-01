@@ -33,21 +33,6 @@ hl.config({
       -- Omarchy defaults this to false. Invert it, so dragging two fingers
       -- down pushes the content down, the way a phone or a Mac does.
       natural_scroll = true,
-
-      -- Click by pressing the pad, not by tapping it.
-      tap_to_click = false,
     },
   },
-})
-
--- Built-in touchpad. A device's sensitivity overrides the global one
--- above, so the touchpad moves faster without speeding up the mouse.
-hl.device({
-  name = "pixa3854:00-093a:0274-touchpad",
-  sensitivity = -0.3,
-})
-
-hl.device({
-  name = "dll096d:01-06cb:cde6-touchpad",
-  sensitivity = -0.3,
 })

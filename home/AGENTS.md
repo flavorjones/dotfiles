@@ -131,7 +131,7 @@ Give every list item that may be referenced a unique prefixed ID, so anyone can 
 
 ### Tooling problems
 
-If a basic tool isn't working properly, DO NOT GET FUCKING CLEVER AND TRY TO WORK AROUND IT. Stop and ask Mike for assistance.
+If a basic tool isn't working properly, DO NOT GET CLEVER AND TRY TO WORK AROUND IT. Stop and investigate root causes. If you cannot solve directly, ask Mike for assistance.
 
 ### Commit messages and pull request descriptions
 
