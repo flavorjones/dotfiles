@@ -8,6 +8,9 @@ description: Mike's conventions for git commit messages and pull request descrip
 How Mike writes commit messages and PR descriptions. Apply from the first draft. He approves the
 draft before you commit or open the PR.
 
+Exception: in the chezmoi source repo, run `chezmoi push`. It commits with its own message and
+pushes, and Mike does not review the message.
+
 ## Commit messages
 
 Short. Say what was wrong and what you did about it. Stop.
