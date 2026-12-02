@@ -1,4 +1,4 @@
--- Managed by chezmoi: home/dot_config/hypr/input.lua
+-- Managed by chezmoi: home/dot_config/hypr/input.lua.tmpl
 --
 -- Omarchy's real defaults:      /usr/share/omarchy/default/hypr/input.lua
 -- Omarchy's commented template: /usr/share/omarchy/config/hypr/input.lua
@@ -33,6 +33,20 @@ hl.config({
       -- Omarchy defaults this to false. Invert it, so dragging two fingers
       -- down pushes the content down, the way a phone or a Mac does.
       natural_scroll = true,
+{{- if eq .chezmoi.hostname "bepi" }}
+
+      -- Click by pressing the pad, not by tapping it.
+      tap_to_click = false,
+{{- end }}
     },
   },
 })
+{{- if eq .chezmoi.hostname "bepi" }}
+
+-- Built-in touchpad. A device's sensitivity overrides the global one
+-- above, so the touchpad moves faster without speeding up the mouse.
+hl.device({
+  name = "pixa3854:00-093a:0274-touchpad",
+  sensitivity = -0.1,
+})
+{{- end }}
