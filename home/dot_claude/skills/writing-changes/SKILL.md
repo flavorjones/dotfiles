@@ -151,7 +151,8 @@ squashed PR. If your draft is long, it should be for one of those reasons.
 ## Pull request descriptions
 
 Read `@references/guide.md`. It covers matching the repository's PR template and Mike's voice, with
-the eval checks and the failure modes.
+the eval checks and the failure modes. Write, show and send the PR description per the
+`mj-markdown-drafts` skill.
 
 ## Prose
 

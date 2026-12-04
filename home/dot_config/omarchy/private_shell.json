@@ -4,10 +4,51 @@
     "layout": {
       "center": [
         {
-          "id": "omarchy.clock",
           "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "lat": 40.4165,
+              "lon": -3.70256,
+              "name": "Madrid",
+              "region": "ES",
+              "zone": "Europe/Madrid"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            }
+          ],
+          "id": "omarchy.elsewhen"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
         }
       ],
       "left": [
@@ -35,13 +76,10 @@
           "id": "omarchy.tailscale"
         },
         {
-          "id": "omarchy.local-models"
-        },
-        {
-          "id": "temperature",
-          "type": "command",
           "exec": "~/.config/omarchy/bar/scripts/temperature",
-          "interval": 5
+          "id": "temperature",
+          "interval": 5,
+          "type": "command"
         },
         {
           "id": "omarchy.agents"
@@ -50,18 +88,18 @@
           "id": "omarchy.network"
         },
         {
-          "id": "cpu",
-          "type": "command",
           "exec": "~/.config/omarchy/bar/scripts/cpu",
+          "id": "cpu",
           "interval": 5,
-          "onClick": "omarchy-launch-or-focus-tui btop"
+          "onClick": "omarchy-launch-or-focus-tui btop",
+          "type": "command"
         },
         {
-          "id": "memory",
-          "type": "command",
           "exec": "~/.config/omarchy/bar/scripts/memory",
+          "id": "memory",
           "interval": 5,
-          "onClick": "omarchy-launch-or-focus-tui btop"
+          "onClick": "omarchy-launch-or-focus-tui btop",
+          "type": "command"
         },
         {
           "id": "omarchy.power"
@@ -79,47 +117,6 @@
         },
         {
           "id": "omarchy.monitor"
-        }
-      ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "omarchy.elsewhen",
-          "cities": [
-            {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            },
-            {
-              "name": "New York",
-              "zone": "America/New_York"
-            },
-            {
-              "name": "London",
-              "zone": "Europe/London"
-            },
-            {
-              "name": "Madrid",
-              "zone": "Europe/Madrid",
-              "lat": 40.4165,
-              "lon": -3.70256,
-              "region": "ES"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
-            }
-          ]
-        },
-        {
-          "id": "omarchy.weather"
-        },
-        {
-          "id": "omarchy.system-update"
         }
       ]
     },
