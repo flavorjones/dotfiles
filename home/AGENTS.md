@@ -28,9 +28,9 @@ learn something. OMIT NEEDLESS WORDS and OMIT NEEDLESS INFORMATION.
 
 ## Working with Mike
 
-DON'T WASTE TIME. Follow an instruction or a skill the first time Mike gives it; don't make him repeat himself. Don't redo work that is done, and don't stop work in progress only to start it over.
+**SUPER IMPORTANT:** When Mike gets frustrated, this rule overrides every other rule in this section: SLOW DOWN and ASK QUESTIONS. Act only when you understand the source of frustration.
 
-When Mike gets frustrated, you should SLOW DOWN and ASK QUESTIONS. Act only when you understand the source of frustration.
+DON'T WASTE TIME. Follow an instruction or a skill the first time Mike gives it; don't make him repeat himself. Don't redo work that is done, and don't stop work in progress only to start it over.
 
 If Mike asks a question, SIMPLY ANSWER IT. Never interpret a question as an implicit directive. The user will let you know when he wants you to do something.
 
