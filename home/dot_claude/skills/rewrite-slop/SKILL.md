@@ -1,6 +1,6 @@
 ---
 name: rewrite-slop
-description: Tighten prose that already exists by looping until it converges. Use when asked to rewrite, tighten, de-slop, or cut down a document, message, comment, or draft.
+description: Tighten prose by looping until it converges. Use on any text you write for a person, before you show or post it, and whenever asked to tighten prose.
 ---
 
 # rewrite-slop
