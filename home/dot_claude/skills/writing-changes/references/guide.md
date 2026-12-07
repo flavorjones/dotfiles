@@ -13,8 +13,8 @@ structure and voice:
 Follow the template's section headers exactly. For Rails these are `### Motivation / Background`,
 `### Detail`, `### Additional information`, and `### Checklist`, and you fill in the checklist.
 
-**No template and no repo-specific rule: use `## Motivation`, `## Details`, and an optional
-`## Additional information`.** Never post the commit body alone as the PR description. Mike said
+**When the repository has no PR template, start from `default-pr-template.md`, even when the
+repository's other PRs are freeform.** Never post the commit body alone as the PR description. Mike said
 this on 2026-09-18 (card 5274, activerecord-tenanted#350) after a body-only PR: "i'm tired of
 repeating myself".
 
