@@ -64,42 +64,30 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.dropbox"
-        },
-        {
           "id": "37signals.hey"
         },
         {
-          "id": "omarchy.keyboard-layout"
-        },
-        {
-          "id": "omarchy.tailscale"
-        },
-        {
-          "exec": "~/.config/omarchy/bar/scripts/temperature",
           "id": "temperature",
+          "exec": "~/.config/omarchy/bar/scripts/temperature",
           "interval": 5,
           "type": "command"
         },
         {
-          "id": "omarchy.agents"
+          "id": "cpu",
+          "exec": "~/.config/omarchy/bar/scripts/cpu",
+          "interval": 5,
+          "onClick": "omarchy-launch-or-focus-tui btop",
+          "type": "command"
+        },
+        {
+          "id": "memory",
+          "exec": "~/.config/omarchy/bar/scripts/memory",
+          "interval": 5,
+          "onClick": "omarchy-launch-or-focus-tui btop",
+          "type": "command"
         },
         {
           "id": "omarchy.network"
-        },
-        {
-          "exec": "~/.config/omarchy/bar/scripts/cpu",
-          "id": "cpu",
-          "interval": 5,
-          "onClick": "omarchy-launch-or-focus-tui btop",
-          "type": "command"
-        },
-        {
-          "exec": "~/.config/omarchy/bar/scripts/memory",
-          "id": "memory",
-          "interval": 5,
-          "onClick": "omarchy-launch-or-focus-tui btop",
-          "type": "command"
         },
         {
           "id": "omarchy.power"
@@ -114,6 +102,21 @@
         },
         {
           "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.dropbox"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.local-models"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.monitor"
