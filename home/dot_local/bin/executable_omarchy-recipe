@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Set this Omarchy machine up: packages, services, browser, editor, Tailscale.
+# Set this Omarchy machine up: packages, services, browser, editor, dictation,
+# Tailscale.
 #
 # Idempotent. Run it as often as you like. Every step checks the current state
 # first and changes nothing when it is already correct, so a run with nothing
@@ -57,10 +58,13 @@ PACKAGES=(
   jq                  # JSON parsing, used by this script
   omarchy-emacs       # AUR: syncs the Omarchy theme and font into Emacs
   smartmontools       # SMART disk health (smartctl)
+  superwhisper-bin    # dictation, installed but kept off; see configure_dictation
   tailscale           # mesh VPN
   the_silver_searcher # ag, fast recursive code search
   uv                  # Python tool installer, used by this script
   valgrind            # memory error and leak checker
+  voxtype-bin         # dictation backend
+  wtype               # voxtype types its text with this
 )
 
 UV_TOOLS=( # `uv tool install`, checked by the command each one provides
@@ -333,6 +337,27 @@ configure_emacs() {
   fi
 }
 
+# Omarchy makes Superwhisper the default dictation backend on a new machine,
+# and its first run enables superwhisper.service. Voxtype is the backend here.
+# omarchy-install-dictation-voxtype also makes voxtype the Omarchy default.
+configure_dictation() {
+  if [ "$(omarchy-default-dictation 2>/dev/null)" = "voxtype" ] &&
+    systemctl --user is-enabled --quiet voxtype &&
+    systemctl --user is-active --quiet voxtype; then
+    echo "dictation: voxtype is the default, enabled and running"
+  else
+    echo "dictation: setting up voxtype"
+    omarchy-install-dictation-voxtype
+  fi
+
+  if systemctl --user is-enabled --quiet superwhisper || systemctl --user is-active --quiet superwhisper; then
+    echo "dictation: disabling superwhisper"
+    systemctl --user disable --now superwhisper
+  else
+    echo "dictation: superwhisper is disabled and stopped"
+  fi
+}
+
 # This tailnet pushes internal search domains and split-DNS rules that point at
 # internal nameservers. Those nameservers are only reachable over subnet routes
 # that peers advertise. With accept-routes off, every lookup that has to fall
@@ -489,6 +514,7 @@ main() {
   configure_emacs
   enable_user_services
   configure_browser
+  configure_dictation
   configure_tailscale
   verify
   echo "recipe: done"
