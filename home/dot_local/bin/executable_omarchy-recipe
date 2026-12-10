@@ -248,15 +248,37 @@ enable_services() {
   done
 }
 
+# A drop-in from chezmoi can change a unit's WantedBy, and `enable` alone keeps
+# the symlink under the old target. So compare the symlinks with the WantedBy
+# in the [Install] sections, and use `reenable` to move them. `systemctl show
+# -p WantedBy` will not do: it reports the symlinks that exist.
+user_service_linked() {
+  local svc=$1 dir="$HOME/.config/systemd/user" wanted linked
+
+  wanted=$(systemctl --user cat "$svc" | awk '
+    /^\[/ { section = $0 }
+    section == "[Install]" && /^WantedBy=/ {
+      value = substr($0, 10)
+      targets = (value == "") ? "" : targets " " value
+    }
+    END { print targets }' | tr ' ' '\n' | grep . | sed "s|.*|$dir/&.wants/$svc.service|" | sort)
+  linked=$(find "$dir" -path "*.wants/$svc.service" | sort)
+
+  [ -n "$wanted" ] && [ "$wanted" = "$linked" ]
+}
+
 enable_user_services() {
   local svc
 
+  systemctl --user daemon-reload
+
   for svc in "${USER_SERVICES[@]}"; do
-    if systemctl --user is-enabled --quiet "$svc" && systemctl --user is-active --quiet "$svc"; then
+    if user_service_linked "$svc" && systemctl --user is-active --quiet "$svc"; then
       echo "user service $svc: enabled and running"
     else
       echo "user service $svc: enabling"
-      systemctl --user enable --now "$svc"
+      systemctl --user reenable "$svc"
+      systemctl --user start "$svc"
     fi
   done
 }
