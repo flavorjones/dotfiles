@@ -78,6 +78,27 @@ doc: update CHANGELOG
 [skip ci]
 ```
 
+A story in three short paragraphs: mechanize#677, which Mike wrote after he rejected drafts
+that led with a date, an error string, or the mechanism alone. It gives the event that changed,
+what it broke, what the commit does, and what downstream users will notice. It needs no error
+text, date or sha.
+
+```
+fix: get ruby-head CI green
+
+When ruby updated net-http to 0.10.0, the behavior introduced to read
+response lines with `readuntil` instead of `readline` broke `TestCase`
+where it uses a `StringIO` as a fake socket.
+
+Wrap the `StringIO` in a `Net::BufferedIO`, like `Net::HTTP` wraps a
+real socket.
+
+For downstream tests that use `Mechanize::TestCase`, the fake now reads
+like a real socket: `read_body` yields fragments of at most 16 KiB, and
+a body shorter than its `Content-Length` raises `EOFError` when
+`ignore_eof` is false.
+```
+
 Long, and earning it — nokogiri `3f20dd91`. Nineteen lines, and each one answers a question the
 diff raises: the benchmark trimmed to its comparison lines, the alternative that would have won
 more and why it was not worth it, and a pointer to the discussion instead of a restatement of it.
@@ -153,6 +174,10 @@ squashed PR. If your draft is long, it should be for one of those reasons.
 Read `@references/guide.md`. It covers matching the repository's PR template and Mike's voice, with
 the eval checks and the failure modes. Write, show and send the PR description per the
 `mj-markdown-drafts` skill.
+
+**A backport PR** has the original PR's exact title after a prefix that names the target branch:
+`[v1.19.x backport] fix(html5): compile the vendored libgumbo on OpenBSD`. Open one backport PR
+for each original PR.
 
 ## Prose
 
