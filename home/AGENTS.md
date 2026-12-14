@@ -139,6 +139,14 @@ Before drafting or revising a commit message or pull request description, invoke
 
 Never add agent attribution to commits, PRs, or issues.
 
+Run every commit message, PR title and body, and issue title and body through the `rewrite-slop` skill before you commit or post it. Loop until a pass changes nothing.
+
+### Before opening a pull request or an issue
+
+- Search the repository for a duplicate: open and closed issues and PRs on the subject, and open branches that touch the same files. Link what you find.
+- If the repository has a CHANGELOG, add an entry for downstream users, derived from the PR text.
+- Get an adversarial review with the `consult-outside-expert` skill; don't wait to be asked. Do the same before pushing commits that change what the code does. A push that changes only docs, code comments, the CHANGELOG, the commit message or the PR text needs no review.
+
 ## Temporary files
 
 When creating temporary files and directories always use `./tmp/`
