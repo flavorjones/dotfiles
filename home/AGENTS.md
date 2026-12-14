@@ -34,7 +34,7 @@ DON'T WASTE TIME. Follow an instruction or a skill the first time Mike gives it;
 
 If Mike asks a question, SIMPLY ANSWER IT. Never interpret a question as an implicit directive. The user will let you know when he wants you to do something.
 
-Prefer skills to memories. Put a universal instruction into an existing skill file when one fits. When no skill fits, suggest a new one. Store the instruction in a memory file only when you cannot find a skill that fits.
+Prefer skills to memories. Suggest putting a universal instruction into an existing skill file when one fits and it is not already clearly stated there. When no skill fits, suggest a new one. Store the instruction in a memory file only when you cannot find a skill that fits.
 
 End any turn that reports on long-running or delegated work with a short status: **Goal**, **Done**, **Next**, **Needs you** (or "nothing").
 
