@@ -284,21 +284,13 @@ enable_user_services() {
 }
 
 # Omarchy's browser installer copies its own chromium-flags.conf over whatever
-# is there, which would throw away the Google OAuth flags. So only install when
-# the browser is genuinely missing, and always add the OAuth flags afterwards.
+# is there, so only install when the browser is genuinely missing.
 configure_browser() {
   if pacman -Qq "$BROWSER_NAME" &>/dev/null; then
     echo "browser: $BROWSER_NAME already installed"
   else
     echo "browser: installing $BROWSER_NAME"
     omarchy install browser "$BROWSER_NAME"
-  fi
-
-  if grep -q 'oauth2-client-id' ~/.config/chromium-flags.conf 2>/dev/null; then
-    echo "browser: Google account sign-in already enabled"
-  else
-    echo "browser: enabling Google account sign-in"
-    omarchy install chromium google account
   fi
 
   if [ "$(omarchy default browser)" = "$BROWSER_NAME" ]; then
