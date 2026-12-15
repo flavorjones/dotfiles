@@ -42,7 +42,7 @@ done
 # One list. yay covers the Arch repos and the AUR, so packages from either
 # source go here and do not need to be kept apart.
 #
-# Chromium is deliberately absent: it is installed through Omarchy's own
+# Chrome is deliberately absent: it is installed through Omarchy's own
 # browser installer below, which also wires up the flags and extensions.
 PACKAGES=(
   bind                # dig, for DNS queries
@@ -105,7 +105,8 @@ USER_SERVICES=( # `systemctl --user` units
 
 OMARCHY_CHANNEL="edge"
 
-BROWSER_NAME="chromium"
+BROWSER_NAME="chrome"
+BROWSER_PACKAGE="google-chrome"
 
 # git reaches github over ssh, and ~/.ssh/config points ssh at this socket.
 ONEPASSWORD_AGENT_SOCK="$HOME/.1password/agent.sock"
@@ -283,10 +284,10 @@ enable_user_services() {
   done
 }
 
-# Omarchy's browser installer copies its own chromium-flags.conf over whatever
+# Omarchy's browser installer copies its own chrome-flags.conf over whatever
 # is there, so only install when the browser is genuinely missing.
 configure_browser() {
-  if pacman -Qq "$BROWSER_NAME" &>/dev/null; then
+  if pacman -Qq "$BROWSER_PACKAGE" &>/dev/null; then
     echo "browser: $BROWSER_NAME already installed"
   else
     echo "browser: installing $BROWSER_NAME"
