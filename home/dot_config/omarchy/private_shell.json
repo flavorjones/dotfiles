@@ -120,6 +120,9 @@
         },
         {
           "id": "omarchy.monitor"
+        },
+        {
+          "id": "superwhisper.panel"
         }
       ]
     },

@@ -58,12 +58,12 @@ PACKAGES=(
   jq                  # JSON parsing, used by this script
   omarchy-emacs       # AUR: syncs the Omarchy theme and font into Emacs
   smartmontools       # SMART disk health (smartctl)
-  superwhisper-bin    # dictation, installed but kept off; see configure_dictation
+  superwhisper-bin    # dictation backend
   tailscale           # mesh VPN
   the_silver_searcher # ag, fast recursive code search
   uv                  # Python tool installer, used by this script
   valgrind            # memory error and leak checker
-  voxtype-bin         # dictation backend
+  voxtype-bin         # dictation, installed but kept off; see configure_dictation
   wtype               # voxtype types its text with this
 )
 
@@ -352,24 +352,24 @@ configure_emacs() {
   fi
 }
 
-# Omarchy makes Superwhisper the default dictation backend on a new machine,
-# and its first run enables superwhisper.service. Voxtype is the backend here.
-# omarchy-install-dictation-voxtype also makes voxtype the Omarchy default.
+# Superwhisper is the dictation backend here. `--background` sets it up
+# without opening its settings window. The installer also makes superwhisper
+# the Omarchy default, but leaves the voxtype service running.
 configure_dictation() {
-  if [ "$(omarchy-default-dictation 2>/dev/null)" = "voxtype" ] &&
-    systemctl --user is-enabled --quiet voxtype &&
-    systemctl --user is-active --quiet voxtype; then
-    echo "dictation: voxtype is the default, enabled and running"
+  if [ "$(omarchy-default-dictation 2>/dev/null)" = "superwhisper" ] &&
+    systemctl --user is-enabled --quiet superwhisper &&
+    systemctl --user is-active --quiet superwhisper; then
+    echo "dictation: superwhisper is the default, enabled and running"
   else
-    echo "dictation: setting up voxtype"
-    omarchy-install-dictation-voxtype
+    echo "dictation: setting up superwhisper"
+    omarchy-install-dictation-superwhisper --background
   fi
 
-  if systemctl --user is-enabled --quiet superwhisper || systemctl --user is-active --quiet superwhisper; then
-    echo "dictation: disabling superwhisper"
-    systemctl --user disable --now superwhisper
+  if systemctl --user is-enabled --quiet voxtype || systemctl --user is-active --quiet voxtype; then
+    echo "dictation: disabling voxtype"
+    systemctl --user disable --now voxtype
   else
-    echo "dictation: superwhisper is disabled and stopped"
+    echo "dictation: voxtype is disabled and stopped"
   fi
 }
 
