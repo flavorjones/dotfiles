@@ -95,6 +95,9 @@
       ],
       "tray": [
         {
+          "id": "superwhisper.panel"
+        },
+        {
           "id": "omarchy.bluetooth"
         },
         {
@@ -113,16 +116,13 @@
           "id": "omarchy.agents"
         },
         {
+          "id": "omarchy.monitor"
+        },
+        {
           "id": "omarchy.local-models"
         },
         {
           "id": "omarchy.keyboard-layout"
-        },
-        {
-          "id": "omarchy.monitor"
-        },
-        {
-          "id": "superwhisper.panel"
         }
       ]
     },
