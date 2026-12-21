@@ -38,7 +38,7 @@ alias ag="ag --pager=less"
 
 export LC_COLLATE=C # so sort acts the way i want it to
 
-export BROWSER="chromium"
+export BROWSER="google-chrome-stable"
 
 export EDITOR="emacsclientc" # wrapper for emacsclient -c
 export GIT_EDITOR=$EDITOR
@@ -301,12 +301,12 @@ gwta() {
     cd "$path"
   fi
 }
- 
+
 # Remove worktree and branch from within active worktree directory.
 gwtd() {
   if gum confirm "Remove worktree and branch?"; then
     local cwd base branch root
- 
+
     cwd="$(pwd)"
     worktree="$(basename "$cwd")"
 
@@ -314,7 +314,7 @@ gwtd() {
     # split on first `--`
     root="${worktree%%--*}"
     branch="${worktree#*--}"
- 
+
     # Protect against accidentially nuking a non-worktree directory
     if [[ "$root" != "$worktree" ]]; then
       cd "../$root"
