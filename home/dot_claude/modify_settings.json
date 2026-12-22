@@ -9,6 +9,9 @@
 # whatever is there. Repo keys win; every other key, such as "model" and
 # "modelSettings", is kept untouched. That makes it idempotent.
 #
+# Arrays are replaced, not merged: this repo owns all of hooks.PermissionRequest,
+# so an apply removes any other hook for that event.
+#
 
 set -euo pipefail
 
@@ -24,6 +27,19 @@ read -r -d '' MANAGED <<'JSON' || true
   },
   "permissions": {
     "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/deny-agent-prompt.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   },
   "statusLine": {
     "type": "command",
