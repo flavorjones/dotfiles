@@ -5,8 +5,11 @@ description: Mike's conventions for git commit messages and pull request descrip
 
 # writing-changes
 
-How Mike writes commit messages and PR descriptions. Apply from the first draft. He approves the
-draft before you commit or open the PR.
+How Mike writes commit messages and PR descriptions. Apply from the first draft.
+
+Mike's instruction to commit approves the commit message. His request for a PR ("your goal is a PR")
+approves the commits, the PR description and the push. Don't ask him to approve any of them. When he
+asked for neither, show him the draft first.
 
 Exception: in the chezmoi source repo, run `chezmoi push`. It commits with its own message and
 pushes, and Mike does not review the message.
@@ -172,8 +175,8 @@ squashed PR. If your draft is long, it should be for one of those reasons.
 ## Pull request descriptions
 
 Read `@references/guide.md`. It covers matching the repository's PR template and Mike's voice, with
-the eval checks and the failure modes. Write, show and send the PR description per the
-`mj-markdown-drafts` skill.
+the eval checks and the failure modes. Write and send the PR description per the
+`mj-markdown-drafts` skill; show it for approval only when Mike did not ask for the PR.
 
 **A backport PR** has the original PR's exact title after a prefix that names the target branch:
 `[v1.19.x backport] fix(html5): compile the vendored libgumbo on OpenBSD`. Open one backport PR

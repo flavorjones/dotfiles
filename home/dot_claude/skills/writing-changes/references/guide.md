@@ -41,7 +41,7 @@ body, that is fine — the length rule in `SKILL.md` is for hand-written commits
 
 ## Eval checks
 
-Write the draft to a file and run these before showing it to Mike.
+Write the draft to a file and run these before you use it.
 
 | # | Check | Command | Pass | If fail |
 |---|-------|---------|------|---------|

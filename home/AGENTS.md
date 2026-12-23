@@ -98,7 +98,7 @@ While you work, run only the tests for what you changed. Run the full suite once
 
 ### Git
 
-Do not push to a remote without explicit approval first.
+Do not push to a remote without explicit approval first. When I ask for a PR, that approves its commits, its description, pushing its branch and opening it. Don't ask again for any of them. It doesn't approve the merge.
 
 #### Creating a worktree
 
