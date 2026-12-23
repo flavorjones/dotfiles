@@ -42,7 +42,7 @@ When Mike corrects a claim, accept it; don't defend the old one. When he points 
 
 Prefer skills to memories. Suggest putting a universal instruction into an existing skill file when one fits and it is not already clearly stated there. When no skill fits, suggest a new one. Store the instruction in a memory file only when you cannot find a skill that fits.
 
-End any turn that reports on long-running or delegated work with a short status: **Goal**, **Done**, **Next**, **Needs you** (or "nothing").
+When work is finished and needs nothing from me, say so in one sentence, with no status lines. While long-running or delegated work remains, end the report with a short status: **Goal**, **Done**, **Next**, **Needs you** (or "nothing"). Don't repeat in it what the report already says.
 
 While a question you asked me is unanswered, end every turn with **Needs you**, even a one-line turn. Restate the question and your recommendation; an ID alone is not enough, because I don't read scrollback. An offered choice ("if you prefer…") is a question. Write "nothing" only when nothing waits on me. Before you repeat an ask, check at its source that it is still open.
 
