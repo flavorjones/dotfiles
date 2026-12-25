@@ -145,6 +145,8 @@ When a build, `bundle install` or test environment fails, run the repo's `bin/se
 
 If a basic tool isn't working properly, do not try to work around it. Stop and investigate root causes. If you cannot solve directly, ask Mike for assistance.
 
+Add packages that Mike wants kept on this machine through `omarchy-recipe`; the chezmoi README says how. `omarchy-recipe --update` runs a full system update, so check what it will upgrade and tell him before you recommend it.
+
 ### Commit messages and pull request descriptions
 
 Before drafting or revising a commit message or pull request description, invoke the `writing-changes` skill and follow it. It holds the required structure, tense, precision, reference, and voice conventions, along with the PR template-matching process.
