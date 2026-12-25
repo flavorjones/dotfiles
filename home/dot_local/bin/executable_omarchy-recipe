@@ -56,7 +56,9 @@ PACKAGES=(
   herdr               # terminal workspace manager for AI coding agents
   hunspell-en_us      # US English dictionary; Emacs Flyspell needs one
   jq                  # JSON parsing, used by this script
+  krun                # docker runtime that gives a container its own kernel; mj-sandbox uses it
   omarchy-emacs       # AUR: syncs the Omarchy theme and font into Emacs
+  passt               # network stack for krun containers
   smartmontools       # SMART disk health (smartctl)
   superwhisper-bin    # dictation backend
   tailscale           # mesh VPN
@@ -98,6 +100,9 @@ CLAUDE_PLUGINS=( # `claude plugin install`, each from the marketplace in that Gi
 SERVICES=( # system units
   tailscaled
 )
+
+DOCKER_CONFIG="/etc/docker/daemon.json"
+DOCKER_SOCKET="unix:///var/run/docker.sock"
 
 USER_SERVICES=( # `systemctl --user` units
   emacs         # emacsclient -c talks to this daemon, and $EDITOR needs it
@@ -247,6 +252,24 @@ enable_services() {
       sudo systemctl enable --now "$svc"
     fi
   done
+}
+
+# Docker runs krun containers only when its config names the runtime. A reload
+# is enough to add one, and running containers keep running. This reads the
+# config, not `docker info`, which a user outside the docker group cannot run.
+configure_docker() {
+  local config
+
+  if jq -e '.runtimes.krun.path == "/usr/bin/krun"' "$DOCKER_CONFIG" >/dev/null; then
+    echo "docker: krun runtime configured"
+    return
+  fi
+
+  echo "docker: adding the krun runtime"
+  config=$(jq -e '.runtimes.krun.path = "/usr/bin/krun"' "$DOCKER_CONFIG")
+  sudo tee "$DOCKER_CONFIG.new" <<<"$config" >/dev/null
+  sudo mv "$DOCKER_CONFIG.new" "$DOCKER_CONFIG"
+  sudo systemctl try-reload-or-restart docker
 }
 
 # A drop-in from chezmoi can change a unit's WantedBy, and `enable` alone keeps
@@ -437,7 +460,7 @@ verify() {
   local failures=0
   local skipped=0
   local rc
-  local start end ms current state
+  local start end ms current state runtimes
 
 
   rc=0
@@ -462,6 +485,17 @@ verify() {
     failures=$((failures + 1))
     ;;
   esac
+
+  # Name the local socket: the current docker context can be a remote machine.
+  if ! runtimes=$(docker -H "$DOCKER_SOCKET" info --format '{{json .Runtimes}}' 2>/dev/null); then
+    echo "verify: SKIP cannot reach docker, so the krun runtime is not checked"
+    skipped=$((skipped + 1))
+  elif jq -e 'has("krun")' <<<"$runtimes" >/dev/null; then
+    echo "verify: docker has the krun runtime"
+  else
+    echo "verify: FAIL docker does not have the krun runtime" >&2
+    failures=$((failures + 1))
+  fi
 
   if emacsclient --eval t &>/dev/null; then
     echo "verify: emacs daemon responds"
@@ -526,6 +560,7 @@ main() {
   install_gh_extensions
   install_claude_plugins
   enable_services
+  configure_docker
   configure_emacs
   enable_user_services
   configure_browser
